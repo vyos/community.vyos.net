@@ -49,6 +49,11 @@
 
   ## Releases
 
+  <h3 id="2026.11">VyOS Stream 2026.11</h3>
+
+  * Image [vyos-2026.11-generic-amd64.iso](https://community-downloads.vyos.dev/stream/2026.11/vyos-2026.11-generic-amd64.iso) ([sig](https://community-downloads.vyos.dev/stream/2026.11/vyos-2026.11-generic-amd64.iso.minisig))
+  * Source code tarball: [scutum-2026.11.tar.gz](https://community-downloads.vyos.dev/stream/2026.11/scutum-2026.11.tar.gz) ([sig](https://community-downloads.vyos.dev/stream/2026.11/scutum-2026.11.tar.gz.minisig))
+
   <h3 id="2026.03">VyOS Stream 2026.03</h3>
 
   * Image [vyos-2026.03-generic-amd64.iso](https://community-downloads.vyos.dev/stream/2026.03/vyos-2026.03-generic-amd64.iso) ([sig](https://community-downloads.vyos.dev/stream/2026.03/vyos-2026.03-generic-amd64.iso.minisig))

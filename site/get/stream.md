@@ -22,7 +22,9 @@
       <div class='image-signatures'>
 
   VyOS Stream serves as a technology preview and a quality gate for the upcoming LTS release.
-  New images are releases roughly every quarter.
+
+  We aim to produce a VyOS Stream image every quarter when a new LTS branch
+  is under active development, actual schedules may vary.
 
   Features can only be removed from VyOS Stream through a deprecation procedure,
   and we promise to only make forward-compatible changes to the configuration syntax
@@ -48,6 +50,11 @@
   <div class='available-builds' id='available-builds'>
 
   ## Releases
+
+  <h3 id="2026.11">VyOS Stream 2026.11</h3>
+
+  * Image [vyos-2026.11-generic-amd64.iso](https://community-downloads.vyos.dev/stream/2026.11/vyos-2026.11-generic-amd64.iso) ([sig](https://community-downloads.vyos.dev/stream/2026.11/vyos-2026.11-generic-amd64.iso.minisig))
+  * Source code tarball: [scutum-2026.11.tar.gz](https://community-downloads.vyos.dev/stream/2026.11/scutum-2026.11.tar.gz) ([sig](https://community-downloads.vyos.dev/stream/2026.11/scutum-2026.11.tar.gz.minisig))
 
   <h3 id="2026.03">VyOS Stream 2026.03</h3>
 

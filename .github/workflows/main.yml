@@ -50,10 +50,21 @@ jobs:
 
     - name: Set env variables if they were specified as inputs
       if: ${{ inputs.aws_amplify_region != '' && inputs.aws_amplify_app_id != '' }}
+      env:
+        INPUT_AWS_AMPLIFY_REGION: ${{ inputs.aws_amplify_region }}
+        INPUT_AWS_AMPLIFY_APP_ID: ${{ inputs.aws_amplify_app_id }}
+        INPUT_BRANCH: ${{ inputs.branch }}
       run: |
-        echo "AWS_AMPLIFY_REGION=${{ inputs.aws_amplify_region }}" >> $GITHUB_ENV
-        echo "AWS_AMPLIFY_APP_ID=${{ inputs.aws_amplify_app_id }}" >> $GITHUB_ENV
-        echo "BRANCH=${{ inputs.branch }}" >> $GITHUB_ENV
+        # Inputs are validated before being written to GITHUB_ENV: a newline or
+        # other unexpected character could otherwise inject extra variables.
+        [[ "$INPUT_AWS_AMPLIFY_REGION" =~ ^[a-z]{2}(-[a-z]+)+-[0-9]$ ]] || { echo "::error::invalid aws_amplify_region"; exit 1; }
+        [[ "$INPUT_AWS_AMPLIFY_APP_ID" =~ ^[a-z0-9]+$ ]] || { echo "::error::invalid aws_amplify_app_id"; exit 1; }
+        [[ "$INPUT_BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::invalid branch"; exit 1; }
+        {
+          printf 'AWS_AMPLIFY_REGION=%s\n' "$INPUT_AWS_AMPLIFY_REGION"
+          printf 'AWS_AMPLIFY_APP_ID=%s\n' "$INPUT_AWS_AMPLIFY_APP_ID"
+          printf 'BRANCH=%s\n' "$INPUT_BRANCH"
+        } >> "$GITHUB_ENV"
     - name: Deploy to Amplify
       run: |
         curl --request POST \

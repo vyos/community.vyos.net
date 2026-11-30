@@ -22,7 +22,9 @@
       <div class='image-signatures'>
 
   VyOS Stream serves as a technology preview and a quality gate for the upcoming LTS release.
-  New images are releases roughly every quarter.
+
+  We aim to produce a VyOS Stream image every quarter when a new LTS branch
+  is under active development, actual schedules may vary.
 
   Features can only be removed from VyOS Stream through a deprecation procedure,
   and we promise to only make forward-compatible changes to the configuration syntax
